@@ -1,0 +1,62 @@
+name: CI
+on: push
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: linguistica
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:password@localhost/linguistica
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Migrations
+        run: |
+          npm run migrate up
+          npm run migrate down
+          npm run migrate up
+
+      - name: Generate Documentation
+        run: |
+          mkdir -p docs
+          docker run --network="host" \
+            -v "$PWD/docs:/output" \
+            schemaspy/schemaspy:latest \
+            -t pgsql \
+            -host localhost \
+            -port 5432 \
+            -db ${POSTGRES_DB} \
+            -u ${POSTGRES_USER} \
+            -p ${POSTGRES_PASSWORD} \
+            -s public
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Documentation Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5

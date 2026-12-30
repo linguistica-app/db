@@ -8,6 +8,10 @@ export const shorthands = {
 	},
 };
 
+/**
+ * @param pgm {import('node-pg-migrate').MigrationBuilder}
+ * @returns {Promise<void> | void}
+ */
 export const up = async (pgm) => {
 	pgm.createTable('sources', {
 		id: 'id',

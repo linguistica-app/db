@@ -1,0 +1,21 @@
+{
+  "name": "@linguistica/db",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/linguistica-app/db#readme",
+  "bugs": {
+    "url": "https://github.com/linguistica-app/db/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linguistica-app/db.git"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "migrate": "node-pg-migrate"
+  },
+  "dependencies": {
+    "node-pg-migrate": "^9.0.1"
+  }
+}

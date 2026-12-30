@@ -9,6 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate:
+    name: Test Schema and Generate Documentation
     runs-on: ubuntu-latest
     services:
       postgres:

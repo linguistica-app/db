@@ -2,17 +2,16 @@ version: 0.0
 os: linux
 files:
   - source: /
-    destination: /opt/linguistica
+    destination: /tmp/linguistica
 permissions:
-  - object: /opt/linguistica
-    pattern: "**"
-    owner: linguistica
-    group: linguistica
+  - object: /tmp/linguistica/scripts
+    pattern: "*.sh"
     mode: 755
-    type:
-      - directory
-      - file
 hooks:
+  AfterInstall:
+    - location: scripts/after_install.sh
+      timeout: 300
+      runas: root
   ApplicationStart:
     - location: scripts/application_start.sh
       timeout: 300

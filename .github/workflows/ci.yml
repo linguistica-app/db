@@ -8,7 +8,7 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 jobs:
-  validate:
+  test:
     name: Test Schema and Generate Documentation
     runs-on: ubuntu-latest
     services:
@@ -70,3 +70,39 @@ jobs:
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v5
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ secrets.AWS_IAM_ROLE }}
+          aws-region: us-east-1
+
+      - name: Setup PNPM and Node
+        uses: pnpm/setup@v3.2.0
+        with:
+          version: 12.31.0
+          runtime: node@26
+
+      - name: Install Dependencies
+        run: pnpm ci
+
+      - name: Package and Upload
+        run: |
+          aws deploy push \
+          --application-name linguistica-database \
+          --s3-location s3://linguistica-dist/database-${{ github.sha }}.zip \
+          --source .
+
+      - name: Deploy
+        working-directory: app
+        run: |
+          aws deploy create-deployment \
+            --application-name linguistica-database \
+            --deployment-group-name ${{ case(github.ref_name == 'production', 'production', 'staging') }} \
+            --deployment-config-name CodeDeployDefault.OneAtATime \
+            --s3-location bucket=linguistica-dist,bundleType=zip,key=database-${{ github.sha }}.zip

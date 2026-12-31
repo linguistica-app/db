@@ -1,6 +1,7 @@
 {
   "name": "@linguistica/db",
   "version": "1.1.1",
+  "packageManager": "pnpm@12.31.0",
   "license": "MIT",
   "homepage": "https://github.com/linguistica-app/db#readme",
   "bugs": {

@@ -30,6 +30,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup PNPM and Node
+        uses: pnpm/setup@v3.2.0
+        with:
+          version: 12.31.0
+          runtime: node@26
+
       - name: Install Dependencies
         run: npm ci
 
@@ -48,9 +54,9 @@ jobs:
             -t pgsql \
             -host localhost \
             -port 5432 \
-            -db ${POSTGRES_DB} \
-            -u ${POSTGRES_USER} \
-            -p ${POSTGRES_PASSWORD} \
+            -db linguistica \
+            -u postgres \
+            -p password \
             -s public
 
       - name: Setup Pages

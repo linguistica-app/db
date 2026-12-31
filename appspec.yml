@@ -12,11 +12,6 @@ permissions:
     type:
       - directory
       - file
-  - object: /opt/linguistica/scripts
-    pattern: '*.sh'
-    mode: 755
-    type:
-      - file
 hooks:
   ApplicationStart:
     - location: scripts/application_start.sh

@@ -8,3 +8,5 @@
 </div>
 
 This repository contains linguistica's database specification, written as migration files.
+
+[Click here for documentation](https://linguistica-app.github.io/db/).

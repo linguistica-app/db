@@ -18,5 +18,8 @@
   },
   "dependencies": {
     "node-pg-migrate": "^9.0.1"
+  },
+  "devDependencies": {
+    "glob": "^15.0.20"
   }
 }

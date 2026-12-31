@@ -71,6 +71,7 @@ jobs:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v5
   deploy:
+    name: Deploy Database Migrations
     runs-on: ubuntu-latest
     needs: test
     steps:
@@ -99,7 +100,6 @@ jobs:
           --source .
 
       - name: Deploy
-        working-directory: app
         run: |
           aws deploy create-deployment \
             --application-name linguistica-database \

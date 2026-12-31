@@ -48,6 +48,7 @@ jobs:
       - name: Generate Documentation
         run: |
           mkdir -p docs
+          chmod -R 777 docs
           docker run --network="host" \
             -v "$PWD/docs:/output" \
             schemaspy/schemaspy:latest \

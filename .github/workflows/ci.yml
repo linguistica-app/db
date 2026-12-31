@@ -51,7 +51,7 @@ jobs:
           docker run --network="host" \
             -v "$PWD/docs:/output" \
             schemaspy/schemaspy:latest \
-            -t pgsql \
+            -t pgsql11 \
             -host localhost \
             -port 5432 \
             -db linguistica \
